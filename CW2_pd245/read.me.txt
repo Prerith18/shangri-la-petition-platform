@@ -1,0 +1,30 @@
+Shangri-La Petition Platform (SLPP)
+
+Shangri-La Petition Platform (SLPP) allows citizens of Shangri-La to create, sign, and manage petitions. The platform provides an easy-to-use interface for petitioners and an admin dashboard for managing petitions, setting signature thresholds, and closing petitions.
+
+Features
+
+ Citizens can create petitions with a title and content.
+ Users can sign petitions, and the platform tracks the number of signatures.
+ Admins can view all petitions, set signature thresholds, and close petitions when the threshold is reached.
+- Citizens authenticate their identity using a unique BioID.
+
+
+Requirements
+
+- Python 3.7x
+- Flask
+- SQLite
+- Other Python dependencies 
+
+Install Dependencies
+
+- Flask
+- sqlite3
+- bycrypt
+
+Start the Flask development server
+
+python app.py
+
+Then click on http://127.0.0.1:5000

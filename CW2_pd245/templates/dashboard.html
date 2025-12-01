@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+        }
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        td {
+            background-color: #f9f9f9;
+        }
+        .pagination {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .pagination a {
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: #f4f7fc;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 0 5px;
+            text-decoration: none;
+        }
+        .pagination a:hover {
+            background-color: #4CAF50;
+            color: #fff;
+        }
+        .pagination span {
+            font-size: 16px;
+        }
+        .logout {
+            background-color: red;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 5px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .logout:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ user_name }}!</h1>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+
+        <h2>Create a New Petition</h2>
+        <form method="POST">
+            <label for="title">Title:</label>
+            <input type="text" name="title" required><br>
+
+            <label for="content">Content:</label>
+            <textarea name="content" required></textarea><br>
+
+            <button type="submit">Create Petition</button>
+        </form>
+
+<h2>All Petitions</h2>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+        <th>Status</th>
+        <th>Created By</th>
+        <th>Signatures</th>
+        <th>Action</th>
+    </tr>
+    {% for petition in petitions %}
+    <tr>
+        <td>{{ petition[1] }}</td>
+        <td>{{ petition[2] }}</td>
+        <td>{{ petition[3] }}</td>
+        <td>{{ petition[4] }}</td>
+        <td>{{ petition[5] }}</td>
+        <td>
+            {% if petition[3] == 'open' %}
+            <form method="POST" action="/sign/{{ petition[0] }}">
+                <button type="submit">Sign Petition</button>
+            </form>
+            {% else %}
+            Closed
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="/dashboard?page={{ page - 1 }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page }} of {{ total_pages }}</span>
+            {% if page < total_pages %}
+                <a href="/dashboard?page={{ page + 1 }}">Next</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
